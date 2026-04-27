@@ -53,3 +53,9 @@
 - [x] Responsividade mobile
 - [x] Temas de cores refinados
 - [x] Componentes UI consistentes
+
+## Atualizações Solicitadas
+- [x] Atualizar nome de "JVMAXX" para "JVN MAX" em todas as páginas
+- [x] Atualizar nome na área de cadastro
+- [x] Atualizar nome na área de produtos
+- [x] Atualizar nome na tela de carregamento

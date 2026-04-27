@@ -39,7 +39,7 @@ export default function Catalog() {
             className="flex items-center gap-3 hover:opacity-80 transition"
           >
             <ShoppingBag className="w-8 h-8 text-blue-600" />
-            <h1 className="text-2xl font-bold text-slate-900">JVMAXX</h1>
+            <h1 className="text-2xl font-bold text-slate-900">JVN MAX</h1>
           </button>
           <nav className="flex items-center gap-6">
             <button
@@ -173,7 +173,7 @@ export default function Catalog() {
       {/* Footer */}
       <footer className="bg-white border-t border-slate-200 py-6 px-4">
         <div className="max-w-7xl mx-auto text-center text-slate-600 text-sm">
-          <p>&copy; 2024 JVMAXX Sales. Todos os direitos reservados.</p>
+          <p>&copy; 2024 JVN MAX Sales. Todos os direitos reservados.</p>
         </div>
       </footer>
     </div>

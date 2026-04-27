@@ -54,7 +54,7 @@ export default function Register() {
             className="flex items-center gap-3 hover:opacity-80 transition"
           >
             <ShoppingBag className="w-8 h-8 text-blue-600" />
-            <h1 className="text-2xl font-bold text-slate-900">JVMAXX</h1>
+            <h1 className="text-2xl font-bold text-slate-900">JVN MAX</h1>
           </button>
           <nav className="flex items-center gap-4">
             <Button
@@ -71,7 +71,7 @@ export default function Register() {
       <div className="flex-1 flex items-center justify-center px-4 py-20">
         <Card className="w-full max-w-md p-8">
           <h2 className="text-3xl font-bold text-slate-900 mb-2">Cadastro</h2>
-          <p className="text-slate-600 mb-8">Crie sua conta JVMAXX</p>
+          <p className="text-slate-600 mb-8">Crie sua conta JVN MAX</p>
 
           <form onSubmit={handleRegister} className="space-y-6">
             <div>

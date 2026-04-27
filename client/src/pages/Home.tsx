@@ -15,7 +15,7 @@ export default function Home() {
         <div className="max-w-7xl mx-auto px-4 py-4 flex items-center justify-between">
           <div className="flex items-center gap-3">
             <ShoppingBag className="w-8 h-8 text-blue-600" />
-            <h1 className="text-2xl font-bold text-slate-900">JVMAXX</h1>
+            <h1 className="text-2xl font-bold text-slate-900">JVN MAX</h1>
           </div>
           <nav className="flex items-center gap-6">
             <button
@@ -78,7 +78,7 @@ export default function Home() {
       <section className="flex-1 flex items-center justify-center px-4 py-20">
         <div className="text-center max-w-2xl">
           <h2 className="text-5xl font-bold text-slate-900 mb-6">
-            Bem-vindo à JVMAXX
+            Bem-vindo à JVN MAX
           </h2>
           <p className="text-xl text-slate-600 mb-8">
             A melhor plataforma de vendas com integração Discord. Explore nosso catálogo, 
@@ -122,7 +122,7 @@ export default function Home() {
       {/* Footer */}
       <footer className="bg-white border-t border-slate-200 py-6 px-4">
         <div className="max-w-7xl mx-auto text-center text-slate-600 text-sm">
-          <p>&copy; 2024 JVMAXX Sales. Todos os direitos reservados.</p>
+          <p>&copy; 2024 JVN MAX Sales. Todos os direitos reservados.</p>
         </div>
       </footer>
     </div>
