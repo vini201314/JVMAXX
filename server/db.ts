@@ -1,6 +1,9 @@
-import { eq } from "drizzle-orm";
+import { eq, desc } from "drizzle-orm";
 import { drizzle } from "drizzle-orm/mysql2";
-import { InsertUser, users } from "../drizzle/schema";
+import { 
+  InsertUser, users, products, purchases, bannedUsers, userProfiles, adminSettings,
+  InsertProduct, InsertPurchase, InsertBannedUser, InsertUserProfile, InsertAdminSetting 
+} from "../drizzle/schema";
 import { ENV } from './_core/env';
 
 let _db: ReturnType<typeof drizzle> | null = null;
@@ -89,4 +92,135 @@ export async function getUserByOpenId(openId: string) {
   return result.length > 0 ? result[0] : undefined;
 }
 
-// TODO: add feature queries here as your schema grows.
+export async function getUserById(id: number) {
+  const db = await getDb();
+  if (!db) return undefined;
+  const result = await db.select().from(users).where(eq(users.id, id)).limit(1);
+  return result.length > 0 ? result[0] : undefined;
+}
+
+// Products
+export async function getProducts() {
+  const db = await getDb();
+  if (!db) return [];
+  return await db.select().from(products).orderBy(desc(products.createdAt));
+}
+
+export async function getProductById(id: number) {
+  const db = await getDb();
+  if (!db) return undefined;
+  const result = await db.select().from(products).where(eq(products.id, id)).limit(1);
+  return result.length > 0 ? result[0] : undefined;
+}
+
+export async function createProduct(product: InsertProduct) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  const result = await db.insert(products).values(product);
+  return result;
+}
+
+export async function deleteProduct(id: number) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  return await db.delete(products).where(eq(products.id, id));
+}
+
+// Purchases
+export async function createPurchase(purchase: InsertPurchase) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  return await db.insert(purchases).values(purchase);
+}
+
+export async function getPurchases() {
+  const db = await getDb();
+  if (!db) return [];
+  return await db.select().from(purchases).orderBy(desc(purchases.createdAt));
+}
+
+export async function getPurchasesByUserId(userId: number) {
+  const db = await getDb();
+  if (!db) return [];
+  return await db.select().from(purchases).where(eq(purchases.userId, userId));
+}
+
+// User Profiles
+export async function createUserProfile(profile: InsertUserProfile) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  return await db.insert(userProfiles).values(profile);
+}
+
+export async function getUserProfile(userId: number) {
+  const db = await getDb();
+  if (!db) return undefined;
+  const result = await db.select().from(userProfiles).where(eq(userProfiles.userId, userId)).limit(1);
+  return result.length > 0 ? result[0] : undefined;
+}
+
+export async function updateUserProfilePurchaseCount(userId: number, count: number) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  return await db.update(userProfiles).set({ purchaseCount: count }).where(eq(userProfiles.userId, userId));
+}
+
+export async function getTopBuyers(limit: number = 100) {
+  const db = await getDb();
+  if (!db) return [];
+  return await db.select().from(userProfiles).orderBy(desc(userProfiles.purchaseCount)).limit(limit);
+}
+
+// Banned Users
+export async function banUser(userId: number, reason?: string) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  return await db.insert(bannedUsers).values({ userId, reason });
+}
+
+export async function unbanUser(userId: number) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  return await db.delete(bannedUsers).where(eq(bannedUsers.userId, userId));
+}
+
+export async function isBanned(userId: number) {
+  const db = await getDb();
+  if (!db) return false;
+  const result = await db.select().from(bannedUsers).where(eq(bannedUsers.userId, userId)).limit(1);
+  return result.length > 0;
+}
+
+export async function getBannedUser(userId: number) {
+  const db = await getDb();
+  if (!db) return undefined;
+  const result = await db.select().from(bannedUsers).where(eq(bannedUsers.userId, userId)).limit(1);
+  return result.length > 0 ? result[0] : undefined;
+}
+
+export async function searchUsers(query: string) {
+  const db = await getDb();
+  if (!db) return [];
+  return await db.select({
+    id: userProfiles.id,
+    userId: userProfiles.userId,
+    customId: userProfiles.customId,
+    discordNick: userProfiles.discordNick,
+  }).from(userProfiles).limit(10);
+}
+
+// Admin Settings
+export async function getAdminSetting(key: string) {
+  const db = await getDb();
+  if (!db) return undefined;
+  const result = await db.select().from(adminSettings).where(eq(adminSettings.key, key)).limit(1);
+  return result.length > 0 ? result[0].value : undefined;
+}
+
+export async function setAdminSetting(key: string, value: string) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  return await db.insert(adminSettings).values({ key, value }).onDuplicateKeyUpdate({
+    set: { value },
+  });
+}
